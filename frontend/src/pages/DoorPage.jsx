@@ -1,6 +1,14 @@
 import { useCallback, useEffect, useState } from "react";
-import { LogOut } from "lucide-react";
-import { fetchDoorParties, fetchGuests, formatPartyDate, getDoorCode, setDoorCode } from "../api/parties";
+import { Download, LogOut } from "lucide-react";
+import { toast } from "sonner";
+import {
+  downloadGuestsCsv,
+  fetchDoorParties,
+  fetchGuests,
+  formatPartyDate,
+  getDoorCode,
+  setDoorCode,
+} from "../api/parties";
 import { DoorLogin } from "../components/parties/DoorLogin";
 import { CheckinPanel } from "../components/parties/CheckinPanel";
 import { CourtesyForm } from "../components/parties/CourtesyForm";
@@ -74,6 +82,16 @@ export default function DoorPage() {
               </option>
             ))}
           </select>
+          {slug && (
+            <button
+              type="button"
+              data-testid="door-export-csv"
+              onClick={() => downloadGuestsCsv(slug).catch(() => toast.error("Não foi possível baixar a planilha"))}
+              className="flex items-center gap-2 px-4 py-2.5 rounded-full border border-[#d4af37]/50 text-[#d4af37] hover:bg-[#d4af37]/10 text-[11px] tracking-[0.25em] uppercase transition-colors duration-200"
+            >
+              <Download className="w-4 h-4" /> Baixar planilha
+            </button>
+          )}
           <button type="button" data-testid="door-logout" onClick={logout} className="p-2.5 rounded-full border border-[#2a1f3d] text-[#7c7893] hover:text-[#f5f0ff] transition-colors duration-200" title="Sair">
             <LogOut className="w-4 h-4" />
           </button>

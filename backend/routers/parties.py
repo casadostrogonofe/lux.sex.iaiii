@@ -4,6 +4,7 @@ door panel (secret door code), QR codes and check-in. Parties live in Sanity."""
 from __future__ import annotations
 
 import hmac
+import csv
 import io
 import json
 import logging
@@ -339,6 +340,24 @@ def make_router(db: AsyncIOMotorDatabase) -> APIRouter:
         guests = [{**_public(r), "email": r["email"], "phone": r.get("phone", ""),
                    "email_status": r.get("email_status")} for r in rows]
         return {"stats": stats, "guests": guests}
+
+    @router.get("/door/parties/{slug}/export.csv", dependencies=door)
+    async def export_guests(slug: str):
+        rows = await db.tickets.find({"party_slug": slug}, {"_id": 0}).sort("created_at", 1).to_list(10000)
+        buf = io.StringIO()
+        w = csv.writer(buf, delimiter=";")
+        w.writerow(["Nome", "E-mail", "Telefone", "Tipo", "Status", "Emitido em", "Entrada em", "Código", "E-mail enviado"])
+        kinds = {"free": "Gratuito", "cortesia": "Cortesia", "vip": "VIP"}
+        for r in rows:
+            w.writerow([
+                r["name"], r["email"], r.get("phone", ""), kinds.get(r["kind"], r["kind"]),
+                "Entrou" if r["status"] == "checked_in" else "Não entrou",
+                _fmt_date(r.get("created_at")), _fmt_date(r.get("checked_in_at")), r["code"],
+                "Sim" if r.get("email_status") == "sent" else "Não",
+            ])
+        filename = f"convidados-{re.sub(r'[^a-z0-9-]', '', slug.lower()) or 'festa'}.csv"
+        return Response("\ufeff" + buf.getvalue(), media_type="text/csv; charset=utf-8",
+                        headers={"Content-Disposition": f'attachment; filename="{filename}"'})
 
     @router.post("/door/parties/{slug}/courtesies", dependencies=door)
     async def issue_courtesy(slug: str, body: CourtesyRequest):

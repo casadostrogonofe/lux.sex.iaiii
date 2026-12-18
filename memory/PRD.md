@@ -350,3 +350,14 @@ Réplica pixel-perfect de `https://lux-novo.lux.sex/` como ecossistema "Lifestyl
 - Testes: iteration_17 backend 25/25, frontend 100%; correções pós-teste: IP real p/ rate limit (anti-spoof XFF), upgrade cortesia, loading da home, input portaria, i18n páginas públicas.
 ## Backlog
 - P0 token Sanity p/ banners; P1 publicar app + `npx sanity deploy`; P1 Agnes compatibilidade; P1 Marketplace Stripe; P2 Bets.
+
+## 2026-12-18 — Planilha de convidados + Política fora dos filtros
+- GET /api/door/parties/{slug}/export.csv (X-Door-Code): CSV ; com BOM (abre no Excel), colunas Nome/E-mail/Telefone/Tipo/Status/Emitido/Entrada/Código/E-mail enviado. Botão "Baixar planilha" (door-export-csv) na /portaria.
+- Chip "Política" removido da barra de filtros da home; Política segue fora do feed principal, acessível pelo menu Bem Estar → Política.
+- Banners "Anuncie aqui": aguardando SANITY_WRITE_TOKEN (solicitado via cartão seguro). Confirmar com o usuário quais arquivos de banner subir (2100×350).
+
+## 2026-12-18 — Banners "Anuncie aqui" publicados no Sanity ✅
+- SANITY_WRITE_TOKEN (backend, cartão seguro) válido no projeto 8um1375u.
+- 3 artes 2100×350 (violeta, dourado, noite) geradas (fundo IA + tipografia Cormorant/Inter via PIL) e enviadas como assets; docs `editorialBanner-anuncie-aqui-1..3`, priority 10, ativos, em TODAS as 29 editorias/submenus; link vazio (usuário insere no Sanity).
+- `sanity-schemas/editorialBanner.js` SECTION_OPTIONS atualizado para os menus atuais (inclui Política, Festas, Shows, Restaurantes, Drinks…).
+- Chip "Política" RESTAURADO na barra de filtros da home (a pedido); Política continua fora do feed "Todos".

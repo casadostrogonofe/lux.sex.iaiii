@@ -49,3 +49,16 @@ export const resendTicket = async (code) =>
   (await axios.post(`${API}/door/tickets/${code}/resend`, {}, door())).data;
 export const checkinTicket = async (code, partySlug) =>
   (await axios.post(`${API}/door/checkin`, { code, party_slug: partySlug }, door())).data;
+
+export const downloadGuestsCsv = async (slug) => {
+  const { data } = await axios.get(`${API}/door/parties/${slug}/export.csv`, {
+    ...door(),
+    responseType: "blob",
+  });
+  const url = URL.createObjectURL(data);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `convidados-${slug}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+};
