@@ -39,6 +39,8 @@ export default {
           { title: "Dia das Crianças", value: "diaDasCriancas" },
           { title: "Dia das Mães", value: "diaDasMaes" },
           { title: "Dia dos Pais", value: "diaDosPais" },
+          { title: "Páscoa", value: "pascoa" },
+          { title: "Orgulho LGBTQIAPN+", value: "orgulhoLGBT" },
         ],
         layout: "dropdown",
       },

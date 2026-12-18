@@ -6,7 +6,7 @@ export const LOGO_IAIII = "https://customer-assets.emergentagent.com/job_premium
 // DYNAMIC MENU CONFIG
 // =============================================================
 export const menuConfig = [
-  { label: "Lux.Sex", href: "https://lux-novo.lux.sex/", external: true },
+  { label: "LUX.SEX APP", href: "https://lux-novo.lux.sex/", external: true },
   {
     label: "Turismo",
     href: "/turismo",

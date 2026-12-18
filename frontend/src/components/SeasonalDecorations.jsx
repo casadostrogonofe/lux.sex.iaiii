@@ -1,8 +1,8 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { Snowflake, Sparkles, Star, Heart, Flower2 } from "lucide-react";
+import { Snowflake, Sparkles, Star, Heart, Flower2, Egg, Rabbit } from "lucide-react";
 import { useSiteTheme } from "../hooks/useSiteTheme";
 
-const ICON_MAP = { Snowflake, Sparkles, Star, Heart, Flower2 };
+const ICON_MAP = { Snowflake, Sparkles, Star, Heart, Flower2, Egg, Rabbit };
 
 const makeParticles = (theme) => {
   const p = theme.particles;

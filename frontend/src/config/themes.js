@@ -91,6 +91,34 @@ export const THEMES = {
     },
     glow: "#4d7cff",
   },
+  pascoa: {
+    id: "pascoa",
+    label: "Páscoa",
+    lights: { colors: ["#ffd1dc", "#fff3b0", "#b5ead7", "#c7ceea"] },
+    particles: {
+      motion: "float",
+      icons: ["Egg", "Flower2", "Heart"],
+      colors: ["#ff9ec4", "#ffd56b", "#9be3c0", "#b3a0ff", "#ffc1a6"],
+      count: 26,
+      sizeRange: [12, 26],
+    },
+    glow: "#ff9ec4",
+  },
+  orgulhoLGBT: {
+    id: "orgulhoLGBT",
+    label: "Orgulho LGBTQIAPN+",
+    lights: {
+      colors: ["#e40303", "#ff8c00", "#ffed00", "#008026", "#004dff", "#750787"],
+    },
+    particles: {
+      motion: "float",
+      icons: ["Heart", "Star", "Sparkles"],
+      colors: ["#e40303", "#ff8c00", "#ffed00", "#008026", "#004dff", "#750787"],
+      count: 32,
+      sizeRange: [10, 22],
+    },
+    glow: "#750787",
+  },
 };
 
 export const THEME_IDS = Object.keys(THEMES);

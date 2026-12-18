@@ -68,6 +68,13 @@ Réplica pixel-perfect de `https://lux-novo.lux.sex/` como ecossistema "Lifestyl
 - ⚠️ **Requer `npx sanity deploy`** para o editor ver a nova lista de Editoria; e republicar o app para o menu novo ir ao site no ar. Conteúdo antigo em `turismo/lugares` e `gastronomia/sabor` continua acessível por link direto, mas precisa ser reatribuído no Sanity para aparecer nos novos submenus.
 - Gates verdes: Biome ✅, Vitest 16/16 ✅. Verificado por screenshot dos 3 dropdowns.
 
+### 18/Dez/2026 — Instagram no topo + LUX.SEX APP + temas Páscoa/Orgulho ✅
+- **Instagram no header** (`Header.jsx`): ícone lucide `Instagram` nos controles do topo → `https://www.instagram.com/luxsexiaiii/` (abre em nova aba). `data-testid="header-instagram-link"`.
+- **Primeiro item do menu** renomeado de "Lux.Sex" para **"LUX.SEX APP"** (`menuConfig`).
+- **2 novos temas sazonais** (`config/themes.js`): **Páscoa** (pastéis, ovos/flores/corações, guirlanda pastel) e **Orgulho LGBTQIAPN+** (cores da bandeira, guirlanda arco-íris). Ícones Egg/Rabbit adicionados ao `ICON_MAP`. Adicionados ao dropdown `activeTheme` do schema `siteSettings.js`.
+- Teste de render `SeasonalDecorations.test.jsx` cobrindo natal/pascoa/orgulhoLGBT + 'none'. Vitest 20/20, Biome ✅, Knip ✅.
+- Nota: troca de tema é feita no Sanity (`activeTheme`); o env `REACT_APP_ACTIVE_THEME` é só o default atual (natal). Observado que mudar o env no preview não reflete na hora (cache de build do preview) — irrelevante em produção, onde o controle é via Sanity.
+
 ## 3. Implementado
 
 ### 21/Set/2026 (parte 4) — Horóscopo no padrão da página + compartilhar + correção de produção ✅

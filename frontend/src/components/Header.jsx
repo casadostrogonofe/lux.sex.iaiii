@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation, Link } from "react-router-dom";
-import { Menu, X, ExternalLink, ChevronDown } from "lucide-react";
+import { Menu, X, ExternalLink, ChevronDown, Instagram } from "lucide-react";
 import { LOGO_IAIII, menuConfig } from "../mock/mockData";
 import { menuLabel } from "../i18n/menuMap";
 import MusicPlayer from "./MusicPlayer";
@@ -141,6 +141,16 @@ const Header = () => {
 
           <div className="flex items-center gap-2 md:gap-3 shrink-0">
             <MusicPlayer />
+            <a
+              href="https://www.instagram.com/luxsexiaiii/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram Lux.Sex"
+              className="text-[#f5f0ff] hover:text-[#9b30ff] transition-colors"
+              data-testid="header-instagram-link"
+            >
+              <Instagram className="w-5 h-5 md:w-6 md:h-6" />
+            </a>
             <LanguageSwitcher />
             <button
               onClick={() => setOpen(true)}
