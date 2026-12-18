@@ -15,9 +15,11 @@ export default {
       type: "string",
       options: {
         list: [
+          { title: "Turismo · Locais", value: "turismo/locais" },
           { title: "Turismo · Motéis", value: "turismo/moteis" },
           { title: "Turismo · Hotéis", value: "turismo/hoteis" },
           { title: "Turismo · Pousadas", value: "turismo/pousadas" },
+          { title: "Bem Estar · Esportes", value: "bem-estar/esportes" },
           { title: "Bem Estar · Beleza", value: "bem-estar/beleza" },
           { title: "Bem Estar · Cultura", value: "bem-estar/cultura" },
           { title: "Bem Estar · Saúde", value: "bem-estar/saude" },
@@ -25,14 +27,18 @@ export default {
           { title: "Bem Estar · Sexualidade", value: "bem-estar/sexualidade" },
           { title: "Bem Estar · Contos Eróticos", value: "bem-estar/contos" },
           { title: "Vida Noturna · Locais", value: "vida-noturna/locais" },
-          { title: "Vida Noturna · Vinhos", value: "vida-noturna/vinhos" },
+          { title: "Vida Noturna · Festas", value: "vida-noturna/festas" },
+          { title: "Vida Noturna · Bares", value: "vida-noturna/bares" },
+          { title: "Vida Noturna · Shows", value: "vida-noturna/shows" },
           { title: "Vida Noturna · Charutos", value: "vida-noturna/charutos" },
           { title: "Vida Noturna · Música", value: "vida-noturna/musica" },
           { title: "Vida Noturna · Artistas", value: "vida-noturna/artistas" },
           { title: "Vida Noturna · Zetta Records", value: "vida-noturna/artistas/zetta-records" },
+          { title: "Gastronomia · Restaurantes", value: "gastronomia/restaurantes" },
           { title: "Gastronomia · Culinária", value: "gastronomia/culinaria" },
           { title: "Gastronomia · Arte", value: "gastronomia/arte" },
-          { title: "Gastronomia · Sabor", value: "gastronomia/sabor" }
+          { title: "Gastronomia · Vinhos", value: "gastronomia/vinhos" },
+          { title: "Gastronomia · Drinks", value: "gastronomia/drinks" }
         ]
       },
       validation: (Rule) => Rule.required()

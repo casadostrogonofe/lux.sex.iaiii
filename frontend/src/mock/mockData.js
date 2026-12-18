@@ -11,12 +11,10 @@ export const menuConfig = [
     label: "Turismo",
     href: "/turismo",
     children: [
-      { label: "Lugares", href: "/turismo/lugares" },
+      { label: "Locais", href: "/turismo/locais" },
       { label: "Motéis", href: "/turismo/moteis" },
       { label: "Hotéis", href: "/turismo/hoteis" },
       { label: "Pousadas", href: "/turismo/pousadas" },
-      { label: "Restaurantes", href: "/turismo/restaurantes" },
-      { label: "Bares", href: "/turismo/bares" },
     ],
   },
   {
@@ -38,6 +36,8 @@ export const menuConfig = [
     children: [
       { label: "Locais", href: "/vida-noturna/locais" },
       { label: "Festas", href: "/vida-noturna/festas" },
+      { label: "Bares", href: "/vida-noturna/bares" },
+      { label: "Shows", href: "/vida-noturna/shows" },
       { label: "Charutos", href: "/vida-noturna/charutos" },
       { label: "Música", href: "/vida-noturna/musica" },
       {
@@ -53,6 +53,7 @@ export const menuConfig = [
     label: "Gastronomia",
     href: "/gastronomia",
     children: [
+      { label: "Restaurantes", href: "/gastronomia/restaurantes" },
       { label: "Culinária", href: "/gastronomia/culinaria" },
       { label: "Arte", href: "/gastronomia/arte" },
       { label: "Vinhos", href: "/gastronomia/vinhos" },

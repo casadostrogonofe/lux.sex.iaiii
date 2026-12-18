@@ -61,6 +61,13 @@ Réplica pixel-perfect de `https://lux-novo.lux.sex/` como ecossistema "Lifestyl
 - **Fix da rádio (não tocava)**: o widget do SoundCloud não enumerava faixas (`soundsCount: 0`) com o link de compartilhamento novo (`/sets/nome/s-TOKEN?si=...`). Adicionado `normalizeSoundCloudUrl` em `hooks/useSoundCloudUrl.js` que converte qualquer link de compartilhamento para `?secret_token=TOKEN` (remove `si`/`utm_*`). Verificado: 20 faixas, tocando ("Fire (Original Mix)"). Agora qualquer link colado no Sanity funciona.
 - Gates verdes: Biome ✅, Knip ✅, Vitest 16/16 ✅.
 
+### 18/Dez/2026 — Reorganização de menus (site + Sanity) ✅
+- **Menu do site** (`mock/mockData.js → menuConfig`): Turismo agora = Locais, Motéis, Hotéis, Pousadas (removidos Bares e Restaurantes). Vida Noturna += Bares e Shows. Gastronomia += Restaurantes (movido do Turismo). "Lugares" do Turismo renomeado para "Locais".
+- **i18n** (`menuMap.js` + locales): paths atualizados; nova chave `menu.shows` (pt/es = "Shows").
+- **Schema Sanity** (`sanity-schemas/article.js`): lista "Editoria" reconstruída e sincronizada com o menu — inclui TODAS as subcategorias (turismo/locais, bem-estar/esportes, vida-noturna/festas|bares|shows, gastronomia/restaurantes|vinhos|drinks, etc.). Corrige o problema de "não dava para inserir matérias em várias categorias".
+- ⚠️ **Requer `npx sanity deploy`** para o editor ver a nova lista de Editoria; e republicar o app para o menu novo ir ao site no ar. Conteúdo antigo em `turismo/lugares` e `gastronomia/sabor` continua acessível por link direto, mas precisa ser reatribuído no Sanity para aparecer nos novos submenus.
+- Gates verdes: Biome ✅, Vitest 16/16 ✅. Verificado por screenshot dos 3 dropdowns.
+
 ## 3. Implementado
 
 ### 21/Set/2026 (parte 4) — Horóscopo no padrão da página + compartilhar + correção de produção ✅
