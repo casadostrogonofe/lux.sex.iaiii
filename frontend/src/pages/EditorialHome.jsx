@@ -86,7 +86,10 @@ const EditorialHome = () => {
       </section>
 
       {/* Filter chips */}
-      <section className="sticky top-[72px] md:top-[80px] z-30 bg-[#050208]/95 backdrop-blur-lg border-b border-[#1a1526]">
+      <section
+        data-snow-boundary
+        className="sticky top-[72px] md:top-[80px] z-30 bg-[#050208]/95 backdrop-blur-lg border-b border-[#1a1526]"
+      >
         <div className="max-w-[1280px] mx-auto px-6 md:px-10 py-3">
           <div className="flex items-center gap-2 overflow-x-auto scrollbar-thin">
             <Filter className="w-3.5 h-3.5 text-[#5a5470] flex-shrink-0" />

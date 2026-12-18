@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Snowflake, Sparkles, Star, Heart, Flower2 } from "lucide-react";
 import { useSiteTheme } from "../hooks/useSiteTheme";
 
@@ -29,6 +29,31 @@ const makeParticles = (theme) => {
 const SeasonalDecorations = () => {
   const theme = useSiteTheme();
   const particles = useMemo(() => makeParticles(theme), [theme]);
+  // Confine particles to the area above the page's filter bar (if present),
+  // tracking it as the user scrolls. Falls back to full viewport height.
+  const [boundary, setBoundary] = useState(null);
+
+  useEffect(() => {
+    if (!theme || theme.id === "none") return undefined;
+    const measure = () => {
+      const el = document.querySelector("[data-snow-boundary]");
+      if (!el) {
+        setBoundary(null);
+        return;
+      }
+      const top = el.getBoundingClientRect().top;
+      setBoundary(Math.max(0, Math.min(top, window.innerHeight)));
+    };
+    measure();
+    window.addEventListener("scroll", measure, { passive: true });
+    window.addEventListener("resize", measure);
+    const interval = setInterval(measure, 600);
+    return () => {
+      window.removeEventListener("scroll", measure);
+      window.removeEventListener("resize", measure);
+      clearInterval(interval);
+    };
+  }, [theme]);
 
   if (!theme || theme.id === "none") return null;
 
@@ -62,7 +87,10 @@ const SeasonalDecorations = () => {
         </div>
       )}
 
-      <div className="fixed inset-0 z-[41] pointer-events-none overflow-hidden">
+      <div
+        className="fixed top-0 left-0 right-0 z-[41] pointer-events-none overflow-hidden"
+        style={{ height: boundary != null ? `${boundary}px` : "100vh" }}
+      >
         {particles.map((pt) => {
           const style = {
             position: "absolute",
