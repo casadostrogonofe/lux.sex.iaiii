@@ -10,6 +10,8 @@ import { menuConfig } from "../mock/mockData";
 import { menuLabel } from "../i18n/menuMap";
 import { fetchAllArticles } from "../sanity/articles";
 import { fetchAdsByPlacement } from "../sanity/ads";
+import { HeroBackground } from "../components/HeroBackground";
+import { useHeroSettings } from "../hooks/useHeroSettings";
 
 // Editorial sections we want to show as latest
 const EDITORIAL_SECTIONS = [
@@ -17,13 +19,18 @@ const EDITORIAL_SECTIONS = [
   { id: "bem-estar", label: "Bem Estar" },
   { id: "vida-noturna", label: "Vida Noturna" },
   { id: "gastronomia", label: "Gastronomia" },
+  { id: "bem-estar/politica", label: "Política", href: "/bem-estar/politica" },
 ];
+
+// Política only appears on its own page and filter, never in the main feed.
+const HOME_EXCLUDED = "bem-estar/politica";
 
 const EditorialHome = () => {
   const { t, i18n } = useTranslation();
   const [activeFilter, setActiveFilter] = useState("all");
   const [ads, setAds] = useState([]);
   const [posts, setPosts] = useState([]);
+  const hero = useHeroSettings();
 
   useEffect(() => {
     (async () => {
@@ -45,9 +52,11 @@ const EditorialHome = () => {
   const feed = useMemo(() => {
     const list =
       activeFilter === "all"
-        ? posts
+        ? posts.filter((p) => !p.path?.startsWith(HOME_EXCLUDED))
         : posts.filter(
-            (p) => p.path && p.path.startsWith(activeFilter + "/")
+            (p) =>
+              p.path === activeFilter ||
+              p.path?.startsWith(activeFilter + "/")
           );
     return list.map((p, idx) => ({ ...p, isNew: idx === 0 }));
   }, [activeFilter, posts]);
@@ -56,30 +65,37 @@ const EditorialHome = () => {
     <>
       {/* Hero */}
       <section className="relative pt-32 md:pt-40 pb-12 border-b border-[#1a1526] overflow-hidden">
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(ellipse 60% 50% at 20% 30%, rgba(75, 22, 130, 0.35), transparent 60%), radial-gradient(ellipse 40% 30% at 80% 70%, rgba(155, 48, 255, 0.15), transparent 70%)",
-          }}
-        />
+        <HeroBackground media={hero.media} overlay={hero.overlay} />
         <div className="relative max-w-[1280px] mx-auto px-6 md:px-10">
           <div className="flex items-center gap-6 mb-8">
             <div className="h-px w-16 md:w-24 bg-gradient-to-r from-transparent to-[#d4af37]" />
-            <span className="text-[10px] md:text-xs tracking-[0.5em] text-[#d4af37] uppercase flex items-center gap-2">
+            <span
+              data-testid="hero-tagline"
+              style={{ color: hero.colors.tagline }}
+              className="text-[10px] md:text-xs tracking-[0.5em] uppercase flex items-center gap-2"
+            >
               <Sparkles className="w-3 h-3" />
               {t("home_hero.tagline")}
             </span>
           </div>
 
-          <h1 className="font-serif text-[#f5f0ff] text-5xl md:text-7xl lg:text-[88px] leading-[1.02] mb-6">
+          <h1
+            data-testid="hero-title"
+            style={{ color: hero.colors.title }}
+            className="font-serif text-5xl md:text-7xl lg:text-[88px] leading-[1.02] mb-6">
             {t("home_hero.title_pre")}{" "}
-            <span className="italic bg-gradient-to-r from-[#9b30ff] via-[#b48cff] to-[#e6d5ff] bg-clip-text text-transparent">
+            <span
+              style={{ backgroundImage: hero.colors.accent }}
+              className="italic bg-clip-text text-transparent"
+            >
               {t("home_hero.title_em")}
             </span>
           </h1>
 
-          <p className="text-[#a89fc4] text-base md:text-lg leading-[1.75] font-light max-w-2xl mb-10">
+          <p
+            data-testid="hero-subtitle"
+            style={{ color: hero.colors.subtitle }}
+            className="text-base md:text-lg leading-[1.75] font-light max-w-2xl mb-10">
             {t("home_hero.subtitle")}
           </p>
         </div>
@@ -94,6 +110,7 @@ const EditorialHome = () => {
           <div className="flex items-center gap-2 overflow-x-auto scrollbar-thin">
             <Filter className="w-3.5 h-3.5 text-[#5a5470] flex-shrink-0" />
             <button
+              data-testid="home-filter-all"
               onClick={() => setActiveFilter("all")}
               className={`shrink-0 text-[10px] md:text-[11px] tracking-[0.25em] uppercase px-4 py-2 rounded-full border transition-colors duration-300 whitespace-nowrap ${
                 activeFilter === "all"
@@ -106,6 +123,7 @@ const EditorialHome = () => {
             {EDITORIAL_SECTIONS.map((s) => (
               <button
                 key={s.id}
+                data-testid={`home-filter-${s.id.replace("/", "-")}`}
                 onClick={() => setActiveFilter(s.id)}
                 className={`shrink-0 text-[10px] md:text-[11px] tracking-[0.25em] uppercase px-4 py-2 rounded-full border transition-colors duration-300 whitespace-nowrap ${
                   activeFilter === s.id
@@ -113,7 +131,7 @@ const EditorialHome = () => {
                     : "border-[#1a1526] text-[#7c7893] hover:border-[#9b30ff]/40 hover:text-[#f5f0ff]"
                 }`}
               >
-                {menuLabel(t, "/" + s.id, s.label)}
+                {menuLabel(t, s.href || "/" + s.id, s.label)}
               </button>
             ))}
           </div>

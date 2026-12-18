@@ -16,6 +16,7 @@ export const MENU_I18N = {
   "/bem-estar/horoscopo": "menu.horoscope",
   "/bem-estar/sexualidade": "menu.sexuality",
   "/bem-estar/contos": "menu.erotic_tales",
+  "/bem-estar/politica": "menu.politics",
   "/vida-noturna": "menu.nightlife",
   "/vida-noturna/locais": "menu.venues",
   "/vida-noturna/festas": "menu.parties",

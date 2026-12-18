@@ -26,6 +26,7 @@ export default {
           { title: "Bem Estar · Horóscopo", value: "bem-estar/horoscopo" },
           { title: "Bem Estar · Sexualidade", value: "bem-estar/sexualidade" },
           { title: "Bem Estar · Contos Eróticos", value: "bem-estar/contos" },
+          { title: "Bem Estar · Política", value: "bem-estar/politica" },
           { title: "Vida Noturna · Locais", value: "vida-noturna/locais" },
           { title: "Vida Noturna · Festas", value: "vida-noturna/festas" },
           { title: "Vida Noturna · Bares", value: "vida-noturna/bares" },

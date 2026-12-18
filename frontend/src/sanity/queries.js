@@ -7,6 +7,18 @@ export const SITE_SETTINGS_QUERY = `
 }
 `;
 
+export const HERO_SETTINGS_QUERY = `
+*[_id == "siteSettings" && _type == "siteSettings"][0]{
+  heroBackgroundType,
+  "heroImage": heroBackgroundImage.asset->url,
+  "heroVideo": heroBackgroundVideo.asset->url,
+  heroOverlayMode,
+  heroOverlayIntensity,
+  heroTextTone,
+  heroTextColor
+}
+`;
+
 // All articles, ordered by date desc
 export const ARTICLES_QUERY = `
 *[_type == "article" && defined(publishedAt)] | order(publishedAt desc) [0...50]{

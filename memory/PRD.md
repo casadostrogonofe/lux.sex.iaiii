@@ -332,3 +332,10 @@ Réplica pixel-perfect de `https://lux-novo.lux.sex/` como ecossistema "Lifestyl
 - Sanity Project ID: `8um1375u`
 - Dataset: `production`
 - Read Token: salvo em `/app/backend/.env` (NÃO exposto no frontend)
+
+## 2026-12-18 — Fundo do destaque + Política
+- siteSettings (Sanity): heroBackgroundType (default/image/video), heroBackgroundImage (PNG/JPG), heroBackgroundVideo (MP4/WebM), heroOverlayMode (darken/lighten), heroOverlayIntensity (0-80), heroTextTone (light/dark), heroTextColor (HEX, prioridade).
+- Frontend: config/heroStyle.js, hooks/useHeroSettings.js, components/HeroBackground.jsx aplicados só no destaque da home (abaixo do menu).
+- Nova editoria Bem Estar → Política (/bem-estar/politica), chip "Política" na barra de filtros; matérias de Política NÃO aparecem no feed "Todos" da home.
+- Gates: Biome/Knip verdes, Vitest 12 arquivos / 28 testes.
+- Pendente: reimplantar Sanity Studio (novos campos) e republicar o app.

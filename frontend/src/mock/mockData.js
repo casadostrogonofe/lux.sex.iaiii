@@ -28,6 +28,7 @@ export const menuConfig = [
       { label: "Horóscopo", href: "/bem-estar/horoscopo" },
       { label: "Sexualidade", href: "/bem-estar/sexualidade" },
       { label: "Contos Eróticos", href: "/bem-estar/contos" },
+      { label: "Política", href: "/bem-estar/politica" },
     ],
   },
   {
@@ -225,6 +226,11 @@ export const sectionMeta = {
     title: "Horóscopo",
     tagline: "Os astros e o desejo",
     description: "Previsões diárias com curadoria astrológica — afetiva, sensual, sem filtros.",
+  },
+  "bem-estar/politica": {
+    title: "Política",
+    tagline: "Poder, direitos e liberdade",
+    description: "Debates, direitos civis e as decisões que impactam a liberdade e o prazer.",
   },
   "bem-estar/contos": {
     title: "Contos Eróticos",

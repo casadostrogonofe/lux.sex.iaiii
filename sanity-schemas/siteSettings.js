@@ -46,6 +46,80 @@ export default {
       },
       initialValue: "none",
     },
+    {
+      name: "heroBackgroundType",
+      title: "Fundo do destaque (área da neve)",
+      type: "string",
+      description: "Mantenha o fundo atual ou troque por imagem (PNG/JPG) ou vídeo.",
+      options: {
+        list: [
+          { title: "Manter fundo atual", value: "default" },
+          { title: "Imagem (PNG ou JPG)", value: "image" },
+          { title: "Vídeo (MP4/WebM)", value: "video" },
+        ],
+        layout: "radio",
+      },
+      initialValue: "default",
+    },
+    {
+      name: "heroBackgroundImage",
+      title: "Imagem de fundo",
+      type: "image",
+      options: { accept: "image/png,image/jpeg", hotspot: true },
+      hidden: ({ parent }) => parent?.heroBackgroundType !== "image",
+    },
+    {
+      name: "heroBackgroundVideo",
+      title: "Vídeo de fundo",
+      type: "file",
+      description: "Toca sem som e em loop. Prefira arquivos leves (até ~15 MB).",
+      options: { accept: "video/mp4,video/webm" },
+      hidden: ({ parent }) => parent?.heroBackgroundType !== "video",
+    },
+    {
+      name: "heroOverlayMode",
+      title: "Camada sobre o fundo",
+      type: "string",
+      options: {
+        list: [
+          { title: "Escurecer", value: "darken" },
+          { title: "Clarear", value: "lighten" },
+        ],
+        layout: "radio",
+      },
+      initialValue: "darken",
+      hidden: ({ parent }) => !parent?.heroBackgroundType || parent.heroBackgroundType === "default",
+    },
+    {
+      name: "heroOverlayIntensity",
+      title: "Intensidade da camada (0 a 80%)",
+      type: "number",
+      initialValue: 30,
+      validation: (Rule) => Rule.min(0).max(80),
+      hidden: ({ parent }) => !parent?.heroBackgroundType || parent.heroBackgroundType === "default",
+    },
+    {
+      name: "heroTextTone",
+      title: "Cor da fonte do destaque",
+      type: "string",
+      description: "Use 'Escura' quando o fundo for claro.",
+      options: {
+        list: [
+          { title: "Clara (para fundo escuro)", value: "light" },
+          { title: "Escura (para fundo claro)", value: "dark" },
+        ],
+        layout: "radio",
+      },
+      initialValue: "light",
+    },
+    {
+      name: "heroTextColor",
+      title: "Cor personalizada da fonte (opcional)",
+      type: "string",
+      description: "Código HEX, ex: #1A1A1A. Se preenchido, tem prioridade sobre a opção acima.",
+      validation: (Rule) =>
+        Rule.regex(/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/, { name: "cor HEX" }),
+    },
   ],
   preview: {
     prepare() {
