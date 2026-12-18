@@ -9,7 +9,7 @@ vi.mock("../sanity/client", () => ({
   },
 }));
 
-import { isAllowedSoundCloudUrl, useSoundCloudUrl } from "./useSoundCloudUrl";
+import { isAllowedSoundCloudUrl, normalizeSoundCloudUrl, useSoundCloudUrl } from "./useSoundCloudUrl";
 
 describe("useSoundCloudUrl", () => {
   beforeEach(() => mocks.fetch.mockReset());
@@ -29,5 +29,18 @@ describe("useSoundCloudUrl", () => {
     expect(isAllowedSoundCloudUrl("http://soundcloud.com/inseguro")).toBe(false);
     expect(isAllowedSoundCloudUrl("javascript:alert(1)")).toBe(false);
     expect(isAllowedSoundCloudUrl("https://example.com/radio")).toBe(false);
+  });
+
+  it("converte link de compartilhamento (/s-TOKEN?si=) para ?secret_token=", () => {
+    expect(
+      normalizeSoundCloudUrl(
+        "https://soundcloud.com/massivejackmusic/sets/new-zetta-records/s-MlNGtwpPquR?si=abc&utm_source=clipboard",
+      ),
+    ).toBe(
+      "https://soundcloud.com/massivejackmusic/sets/new-zetta-records?secret_token=s-MlNGtwpPquR",
+    );
+    expect(normalizeSoundCloudUrl("https://soundcloud.com/lux/radio")).toBe(
+      "https://soundcloud.com/lux/radio",
+    );
   });
 });

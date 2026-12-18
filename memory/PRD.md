@@ -50,6 +50,17 @@ Réplica pixel-perfect de `https://lux-novo.lux.sex/` como ecossistema "Lifestyl
 - Agnes: chave `agnes-secreta-2026` validada (header `x-api-key` → passa auth, 500 = Ollama offline no Render do usuário). Card de compatibilidade segue removido/inerte.
 - Gates verdes: Biome ✅, Knip ✅, Vitest 11/11 ✅. Verificado por screenshot (6 cards de parceiros, feed cronológico com destaque no topo).
 
+### 18/Dez/2026 — Temas sazonais + fix da rádio ✅
+- **Sistema de temas sazonais** (estilo doodle do Google), trocável pelo Sanity:
+  - `config/themes.js`: 7 temas — Natal, Ano Novo, Carnaval, Independência, Dia das Crianças, Dia das Mães, Dia dos Pais (+ `none`). Cada tema define partículas (ícones lucide / confete), cores e guirlanda de luzes.
+  - `hooks/useSiteTheme.js`: lê `siteSettings.activeTheme` do Sanity (prioridade) com fallback `REACT_APP_ACTIVE_THEME`.
+  - `components/SeasonalDecorations.jsx`: overlay fixo `pointer-events-none` (neve/partículas caindo ou subindo + guirlanda de luzes piscando no topo). Montado no `Layout.jsx` (todas as páginas).
+  - CSS: keyframes `lux-fall`, `lux-rise`, `lux-twinkle` em `index.css`.
+  - Schema `siteSettings.js`: novo campo `activeTheme` (dropdown com os 7 temas + Nenhum). **Requer deploy do Studio** para o editor ver a opção.
+  - **Natal ATIVO agora** via `REACT_APP_ACTIVE_THEME=natal` (fallback). O usuário troca pelo Sanity quando o Studio tiver o campo.
+- **Fix da rádio (não tocava)**: o widget do SoundCloud não enumerava faixas (`soundsCount: 0`) com o link de compartilhamento novo (`/sets/nome/s-TOKEN?si=...`). Adicionado `normalizeSoundCloudUrl` em `hooks/useSoundCloudUrl.js` que converte qualquer link de compartilhamento para `?secret_token=TOKEN` (remove `si`/`utm_*`). Verificado: 20 faixas, tocando ("Fire (Original Mix)"). Agora qualquer link colado no Sanity funciona.
+- Gates verdes: Biome ✅, Knip ✅, Vitest 16/16 ✅.
+
 ## 3. Implementado
 
 ### 21/Set/2026 (parte 4) — Horóscopo no padrão da página + compartilhar + correção de produção ✅

@@ -2,7 +2,8 @@
 
 export const SITE_SETTINGS_QUERY = `
 *[_id == "siteSettings" && _type == "siteSettings"][0]{
-  soundcloudUrl
+  soundcloudUrl,
+  activeTheme
 }
 `;
 

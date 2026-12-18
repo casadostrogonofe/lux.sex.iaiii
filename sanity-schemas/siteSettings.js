@@ -23,6 +23,27 @@ export default {
           }
         }),
     },
+    {
+      name: "activeTheme",
+      title: "Tema sazonal da página",
+      type: "string",
+      description:
+        "Escolha o tema de enfeites exibido no site (estilo doodle do Google). Selecione 'Nenhum' para a página padrão.",
+      options: {
+        list: [
+          { title: "Nenhum (padrão)", value: "none" },
+          { title: "Natal", value: "natal" },
+          { title: "Ano Novo", value: "anoNovo" },
+          { title: "Carnaval", value: "carnaval" },
+          { title: "Independência", value: "independencia" },
+          { title: "Dia das Crianças", value: "diaDasCriancas" },
+          { title: "Dia das Mães", value: "diaDasMaes" },
+          { title: "Dia dos Pais", value: "diaDosPais" },
+        ],
+        layout: "dropdown",
+      },
+      initialValue: "none",
+    },
   ],
   preview: {
     prepare() {

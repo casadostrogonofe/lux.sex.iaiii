@@ -4,6 +4,7 @@ import { AnimatePresence } from "motion/react";
 import AgeOverlay from "./AgeOverlay";
 import Header from "./Header";
 import Footer, { CookieBanner } from "./Footer";
+import SeasonalDecorations from "./SeasonalDecorations";
 import { PageTransition } from "./motion/PageTransition";
 import { RouteSkeleton } from "./motion/RouteSkeleton";
 
@@ -13,6 +14,7 @@ const Layout = () => {
   return (
     <div className="min-h-screen bg-[#050208] text-[#f5f0ff] font-sans antialiased overflow-x-hidden flex flex-col">
       <AgeOverlay />
+      <SeasonalDecorations />
       <Header />
       <main className="flex-1" data-testid="application-main-content">
         <AnimatePresence mode="wait" initial={false}>

@@ -20,6 +20,28 @@ export const isAllowedSoundCloudUrl = (value) => {
   }
 };
 
+// Converts a SoundCloud share link into the widget-friendly form. New share
+// links embed the secret token as a trailing path segment (/s-XXXX) plus
+// tracking params (si, utm_*); the widget API can only enumerate tracks when
+// the token is passed as ?secret_token=XXXX, so we rewrite it here.
+export const normalizeSoundCloudUrl = (value) => {
+  try {
+    const parsed = new URL(value);
+    const segments = parsed.pathname.split("/").filter(Boolean);
+    let secret = parsed.searchParams.get("secret_token");
+    const last = segments[segments.length - 1];
+    if (!secret && last && /^s-[A-Za-z0-9]+$/.test(last)) {
+      secret = last;
+      segments.pop();
+    }
+    const cleaned = new URL(`${parsed.origin}/${segments.join("/")}`);
+    if (secret) cleaned.searchParams.set("secret_token", secret);
+    return cleaned.toString();
+  } catch {
+    return value;
+  }
+};
+
 export const useSoundCloudUrl = () => {
   const [reloadKey, setReloadKey] = useState(0);
   const [state, setState] = useState({ url: null, loading: true, error: false });
@@ -35,17 +57,20 @@ export const useSoundCloudUrl = () => {
       .then((settings) => {
         if (!active) return;
         const cmsUrl = settings?.soundcloudUrl;
-        const url = isAllowedSoundCloudUrl(cmsUrl)
+        const raw = isAllowedSoundCloudUrl(cmsUrl)
           ? cmsUrl.trim()
           : isAllowedSoundCloudUrl(envFallback)
             ? envFallback
             : null;
+        const url = raw ? normalizeSoundCloudUrl(raw) : null;
         setState({ url, loading: false, error: false });
       })
       .catch(() => {
         if (!active) return;
         setState({
-          url: isAllowedSoundCloudUrl(envFallback) ? envFallback : null,
+          url: isAllowedSoundCloudUrl(envFallback)
+            ? normalizeSoundCloudUrl(envFallback)
+            : null,
           loading: false,
           error: true,
         });
