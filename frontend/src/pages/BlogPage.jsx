@@ -65,8 +65,8 @@ const BlogPage = () => {
 
   const parentItem = menuConfig.find((m) => m.href === "/" + section);
   const subItems = parentItem?.children || [];
-  const featured = posts.find((p) => p.featured) || posts[0];
-  const rest = posts.filter((p) => p.id !== featured?.id);
+  const featured = posts[0];
+  const rest = posts.slice(1);
   const featuredHref = featured
     ? `/${featured.path}/${featured.slug || featured.id}`
     : "#";

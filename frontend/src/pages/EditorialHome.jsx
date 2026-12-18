@@ -19,19 +19,6 @@ const EDITORIAL_SECTIONS = [
   { id: "gastronomia", label: "Gastronomia" },
 ];
 
-const getLatestPerSection = (posts) => {
-  const latest = [];
-  for (const s of EDITORIAL_SECTIONS) {
-    const candidates = posts.filter(
-      (p) => p.path && p.path.startsWith(s.id + "/")
-    );
-    if (candidates.length === 0) continue;
-    const featured = candidates.find((p) => p.featured) || candidates[0];
-    latest.push({ ...featured, isNew: true, sectionId: s.id });
-  }
-  return latest;
-};
-
 const EditorialHome = () => {
   const { t, i18n } = useTranslation();
   const [activeFilter, setActiveFilter] = useState("all");
@@ -53,31 +40,17 @@ const EditorialHome = () => {
     })();
   }, [i18n.resolvedLanguage]);
 
-  const latestPerSection = useMemo(
-    () => getLatestPerSection(posts),
-    [posts]
-  );
-
-  // Build extended feed: latest per section first, then more recent posts mixed
+  // Chronological feed: newest first (posts arrive date-desc); the most
+  // recent article is always highlighted at the top.
   const feed = useMemo(() => {
-    const newestIds = new Set(latestPerSection.map((p) => p.id));
-    const others = posts
-      .filter((p) => !newestIds.has(p.id))
-      .filter(
-        (p) =>
-          activeFilter === "all" ||
-          (p.path && p.path.startsWith(activeFilter + "/"))
-      );
-
-    const filteredLatest =
+    const list =
       activeFilter === "all"
-        ? latestPerSection
-        : latestPerSection.filter(
+        ? posts
+        : posts.filter(
             (p) => p.path && p.path.startsWith(activeFilter + "/")
           );
-
-    return [...filteredLatest, ...others.slice(0, 20)];
-  }, [activeFilter, latestPerSection, posts]);
+    return list.map((p, idx) => ({ ...p, isNew: idx === 0 }));
+  }, [activeFilter, posts]);
 
   return (
     <>

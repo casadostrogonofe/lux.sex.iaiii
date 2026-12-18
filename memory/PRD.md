@@ -41,6 +41,15 @@ Réplica pixel-perfect de `https://lux-novo.lux.sex/` como ecossistema "Lifestyl
 - CI verde (Biome/Knip/Vitest 11/11), página 200.
 - ⚠️ **Banner Sanity — bloqueado**: o token de escrita fornecido é válido, mas o usuário dele (`g-G7UR50uQObDN`) **não é membro do projeto `8um1375u`** (projeto de onde o site Lux lê): erro `projectUserNotFoundError`. Preciso de um token gerado DENTRO do projeto `8um1375u` (Manage → API → Tokens → permissão Editor/Write) ou do projectId correto se o conteúdo Lux mudou de projeto. Lembrete: o carrossel já mostra "Anuncie aqui" automaticamente quando não há banner.
 
+### 18/Dez/2026 — Feed cronológico + troca de parceiros oficiais ✅
+- **Ordenação cronológica**: todas as matérias entram na home e nas páginas de seção em ordem de postagem (mais recente → mais antiga), com a mais recente sempre no topo em destaque.
+  - `sanity/articles.js`: novo helper `sortByDateDesc` aplicado em `fetchAllArticles`, `fetchArticlesByPath`, `fetchArticlesBySection` (datas ISO `publishedAt` desc; datas mock sem parse mantêm ordem original).
+  - `EditorialHome.jsx`: removido `getLatestPerSection`; o `feed` agora é a lista cronológica filtrada pelo chip ativo, com o índice 0 marcado `isNew` (selo NOVO / destaque no topo).
+  - `BlogPage.jsx`: `featured = posts[0]` (mais recente no topo) + `rest = posts.slice(1)` — não usa mais a flag `featured` do Sanity para o destaque.
+- **Parceiros oficiais** (`mock/mockData.js → articleSidebarPartners`): **Strogo's House removido**; adicionados **Spicy Club** (`https://www.spicyclub.com.br/`) e **Hub3 Pixel Lab** (`https://www.instagram.com/hub3pixellab`). Logos wordmark gerados (gold/violet) em fundo escuro `#0a0612`, salvos em `/public/spicy-club-logo.jpeg` e `/public/hub3-pixel-lab-logo.jpeg`. ⚠️ Esses parceiros vêm do fallback mock (o dataset Sanity não tem docs `partner`); para torná-los oficiais no CMS é necessário o token de escrita (item bloqueado).
+- Agnes: chave `agnes-secreta-2026` validada (header `x-api-key` → passa auth, 500 = Ollama offline no Render do usuário). Card de compatibilidade segue removido/inerte.
+- Gates verdes: Biome ✅, Knip ✅, Vitest 11/11 ✅. Verificado por screenshot (6 cards de parceiros, feed cronológico com destaque no topo).
+
 ## 3. Implementado
 
 ### 21/Set/2026 (parte 4) — Horóscopo no padrão da página + compartilhar + correção de produção ✅

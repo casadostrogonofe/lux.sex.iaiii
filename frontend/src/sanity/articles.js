@@ -36,6 +36,23 @@ const normalize = (doc) => {
   };
 };
 
+// Sort posts newest-first. ISO publishedAt dates are parseable and go first
+// in descending order; unparseable mock dates keep their original order.
+const sortByDateDesc = (posts) =>
+  posts
+    .map((p, i) => [p, i])
+    .sort((a, b) => {
+      const da = Date.parse(a[0].date);
+      const db = Date.parse(b[0].date);
+      const va = Number.isNaN(da) ? null : da;
+      const vb = Number.isNaN(db) ? null : db;
+      if (va !== null && vb !== null) return vb - va;
+      if (va !== null) return -1;
+      if (vb !== null) return 1;
+      return a[1] - b[1];
+    })
+    .map(([p]) => p);
+
 const safe = async (promise, fallback) => {
   try {
     const data = await promise;
@@ -86,7 +103,7 @@ const applyCardTranslations = (posts, items) => {
 
 export const fetchAllArticles = async (lang = "pt") => {
   const docs = await safe(sanityClient.fetch(ARTICLES_QUERY), []);
-  const sanityPosts = (docs || []).map(normalize).filter(Boolean);
+  const sanityPosts = sortByDateDesc((docs || []).map(normalize).filter(Boolean));
   if (sanityPosts.length > 0) {
     const items = await fetchCardTranslations(lang);
     return applyCardTranslations(sanityPosts, items);
@@ -99,7 +116,7 @@ export const fetchArticlesByPath = async (path, lang = "pt") => {
     sanityClient.fetch(ARTICLES_BY_PATH_QUERY, { path }),
     []
   );
-  const sanityPosts = (docs || []).map(normalize).filter(Boolean);
+  const sanityPosts = sortByDateDesc((docs || []).map(normalize).filter(Boolean));
   if (sanityPosts.length > 0) {
     const items = await fetchCardTranslations(lang);
     return applyCardTranslations(sanityPosts, items);
@@ -112,7 +129,7 @@ export const fetchArticlesBySection = async (section, lang = "pt") => {
     sanityClient.fetch(ARTICLES_BY_SECTION_QUERY, { section }),
     []
   );
-  const sanityPosts = (docs || []).map(normalize).filter(Boolean);
+  const sanityPosts = sortByDateDesc((docs || []).map(normalize).filter(Boolean));
   if (sanityPosts.length > 0) {
     const items = await fetchCardTranslations(lang);
     return applyCardTranslations(sanityPosts, items);

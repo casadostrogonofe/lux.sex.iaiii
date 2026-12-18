@@ -103,11 +103,18 @@ export const articleSidebarPartners = [
     bg: "#000000",
   },
   {
-    id: "strogos-house",
-    name: "Strogo's House",
-    logo: "https://customer-assets.emergentagent.com/job_premium-space-2/artifacts/otdgkkpa_strogos.jpg",
-    link: "https://www.instagram.com/strogos_house",
-    bg: "#000000",
+    id: "spicy-club",
+    name: "Spicy Club",
+    logo: "/spicy-club-logo.jpeg",
+    link: "https://www.spicyclub.com.br/",
+    bg: "#0a0612",
+  },
+  {
+    id: "hub3-pixel-lab",
+    name: "Hub3 Pixel Lab",
+    logo: "/hub3-pixel-lab-logo.jpeg",
+    link: "https://www.instagram.com/hub3pixellab",
+    bg: "#0a0612",
   },
 ];
 
