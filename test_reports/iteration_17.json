@@ -1,0 +1,38 @@
+{
+  "summary": "Tested Festas/Ingressos/Portaria end to end (backend + UI) plus the home hero, the Política chip and menu. Backend: 25/25 pytest pass (tests/test_parties.py). Covered party list/detail/availability, free ticket claim (phone required with 10+ digits, invalid email 422, case-insensitive duplicate 409, claim rate limit 429), public ticket info (no email or phone leaked), QR PNG, 404s, door login (401 for wrong or missing code, 429 brute-force lockout), guest list and stats, VIP courtesy (does not consume capacity), invalid kind 422, resend (sent) and check-in (other party 409, first 200, second 409 'Ingresso já utilizado', unknown 404). Emails were really sent (email_status=sent for delivered+*@resend.dev). UI: the party card goes to the detail page; the ticket form goes to /ingresso/{code} with a working QR image, holder, code and valid status, plus a success toast. In /portaria a wrong code shows an error; the correct code shows select, stats, check-in OK, then an error on re-validate, and stats update. A VIP courtesy is added to the guest list, search filters it, and logout works. Home: hero-bg-default, title, subtitle and tagline are visible. The Politics chip is present. The Bem Estar menu has Política and /bem-estar/politica loads. All 31 vitest tests pass, including the heroStyle and HeroBackground tests.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "rate_limit.py _client_ip / parties.require_door", "issue": "SECURITY: the client IP is taken from the FIRST X-Forwarded-For entry, which the client controls. A different spoofed XFF on each request bypasses both the 10-wrong-codes lockout on the door code and the 5 claims / 10 min ticket limit. Verified: a fixed spoofed XFF gets 429, and new spoofed XFF values pass right after. Use the last (ingress-appended) hop, or request.client.host behind a trusted proxy count."},
+      {"endpoint": "POST /api/parties/{slug}/tickets", "issue": "The response has email_status but no email_id (the managed-email playbook expects a non-empty email_id). Informational."},
+      {"endpoint": "POST /api/door/parties/{slug}/courtesies", "issue": "The unique (party_slug, email) index means a guest who already has a free ticket cannot be upgraded to VIP or cortesia (409). There is no upgrade or delete path in the door panel. Product decision."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Home feed", "issues": ["Shows 'No stories in this section yet.' while articles are still loading (no loading state). This is a flash of a wrong empty state; the articles appear once the fetch finishes."]},
+      {"screen": "/portaria Validar entrada card", "issues": ["The manual code input is narrow (~165px) in the 3-column layout at 1920px; the input and Validar button nearly overflow the card padding."]},
+      {"screen": "Site-wide", "issues": ["Language defaults to EN on preview: the hero and chips are in English ('Politics'), while the party, ticket and door pages are hardcoded PT. The language is mixed."]},
+      {"screen": "PartyPage", "issues": ["The form is disabled until availability loads (soldOut = !avail?.open). If the availability call fails, the form stays disabled and the label is empty, with no error message."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_parties.py", "/app/test_reports/pytest/pytest_parties.xml"],
+  "action_items": [
+    "Fix the client-IP derivation in rate_limit.py and require_door so spoofed X-Forwarded-For cannot bypass the door-code brute-force lockout or the ticket claim limit",
+    "Optional: add a loading state to the EditorialHome feed and an error state when PartyPage availability fails"
+  ],
+  "critical_code_review_comments": [
+    "The XFF first-hop trust (see above) is the only real security concern. The door code is the sole protection on the guest list (PII: emails and phones).",
+    "_door_failures is in-memory and per-process; it resets on restart and is not shared across workers. It also grows without bound (never pruned, unlike _buckets).",
+    "The capacity counter is atomic ($lt cap with $inc) and rolls back on DuplicateKeyError, which is good. A ticket whose deliver() crashes keeps email_status 'pending'.",
+    "Check-in with party_slug omitted accepts a ticket from any party. The UI always sends the slug, but the API allows omitting it."
+  ],
+  "updated_files": ["/app/backend/tests/test_parties.py"],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "seed_data_creation": "Created 5 TEST_ tickets (3 free, 2 VIP) on festa-demo-lux with delivered+*@resend.dev. All 5 were deleted by code afterwards and the party_counters issued value was decremented by 3. Remaining are E1's 2 original tickets (delivered@resend.dev free/checked_in, vip@example.com VIP). About 6 real emails were sent to resend.dev test addresses.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Door code: grep ^DOOR_ACCESS_CODE /app/backend/.env. test_parties.py uses a random X-Forwarded-For per request to avoid the rate limits (this works because of the XFF issue; if E1 fixes it, the tests need throttling or a fixed budget of claims <5/10min). The tests do not self-clean: codes are appended to /tmp/party_test_codes.txt, so clean up via Mongo by code and decrement party_counters. On PartyPage, wait for party-availability to contain 'restantes' before filling the form (route transition). Headless chromium grants a fake camera, so qr-scanner-error does not appear and cannot be tested."
+}

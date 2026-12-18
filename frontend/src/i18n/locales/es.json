@@ -249,5 +249,32 @@
     "copy": "Copiar enlace",
     "copied": "¡Enlace copiado!",
     "more": "Más opciones..."
+  },
+  "parties": {
+    "subtitle": "Consigue tu entrada gratuita y muestra el código QR en la puerta.",
+    "loading": "Cargando…",
+    "empty": "No hay fiestas programadas por ahora.",
+    "free_badge": "Gratis",
+    "back": "Todas las fiestas",
+    "dress_code": "Dress code",
+    "free_ticket": "Entrada gratuita",
+    "remaining": "Quedan {{count}} entradas",
+    "sold_out": "Agotado",
+    "unavailable": "Entradas no disponibles",
+    "not_found": "Fiesta no encontrada.",
+    "form_name": "Nombre completo",
+    "form_email": "Correo electrónico",
+    "form_phone": "Teléfono / WhatsApp",
+    "form_submit": "Conseguir mi entrada",
+    "form_note": "Una entrada por correo. Tus datos solo se usan para la lista de la fiesta.",
+    "toast_sent": "¡Entrada emitida! Enviamos una copia a tu correo.",
+    "toast_saved": "¡Entrada emitida! Guarda esta página.",
+    "kind_free": "Entrada gratuita",
+    "kind_cortesia": "Cortesía",
+    "kind_vip": "VIP",
+    "ticket_not_found": "Entrada no encontrada.",
+    "ticket_qr_alt": "Código QR de la entrada",
+    "ticket_used": "Entrada registrada",
+    "ticket_hint": "Muestra este código QR en la puerta. Haz una captura por si acaso."
   }
 }

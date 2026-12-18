@@ -26,7 +26,7 @@ from pydantic import BaseModel, Field, field_validator
 from pymongo.errors import DuplicateKeyError
 
 from emailer import EMAIL_FROM_NAME, send_email
-from rate_limit import rate_limit
+from rate_limit import _client_ip, rate_limit
 
 logger = logging.getLogger("parties")
 
@@ -124,7 +124,7 @@ def _public(t: dict) -> dict:
 
 
 async def require_door(request: Request, x_door_code: Optional[str] = Header(None)) -> None:
-    ip = (request.headers.get("x-forwarded-for") or "").split(",")[0].strip() or "unknown"
+    ip = _client_ip(request)
     now = time.monotonic()
     fails = [t for t in _door_failures.get(ip, []) if now - t < 600]
     if len(fails) >= 10:
@@ -343,6 +343,17 @@ def make_router(db: AsyncIOMotorDatabase) -> APIRouter:
     @router.post("/door/parties/{slug}/courtesies", dependencies=door)
     async def issue_courtesy(slug: str, body: CourtesyRequest):
         party = await fetch_party(slug)
+        existing = await db.tickets.find_one({"party_slug": slug, "email": body.email}, {"_id": 0})
+        if existing:
+            # Upgrade an existing ticket; a free one gives its slot back to the public.
+            if existing["kind"] == body.kind:
+                raise HTTPException(409, "Este convidado já tem esse tipo de ingresso.")
+            await db.tickets.update_one({"code": existing["code"]}, {"$set": {"kind": body.kind}})
+            if existing["kind"] == "free":
+                await db.party_counters.update_one({"slug": slug}, {"$inc": {"issued": -1}})
+            ticket = {**existing, "kind": body.kind}
+            ticket["email_status"] = await deliver(ticket)
+            return {**_public(ticket), "email_status": ticket["email_status"]}
         ticket = await issue(party, body, body.kind)
         return {**_public(ticket), "email_status": ticket["email_status"]}
 

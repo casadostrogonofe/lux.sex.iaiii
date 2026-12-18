@@ -1,17 +1,19 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { Loader2, Ticket } from "lucide-react";
 import { toast } from "sonner";
 import { claimTicket, errorMessage } from "../../api/parties";
 
 const FIELDS = [
-  { name: "name", label: "Nome completo", type: "text", autoComplete: "name" },
-  { name: "email", label: "E-mail", type: "email", autoComplete: "email" },
-  { name: "phone", label: "Telefone / WhatsApp", type: "tel", autoComplete: "tel" },
+  { name: "name", type: "text", autoComplete: "name" },
+  { name: "email", type: "email", autoComplete: "email" },
+  { name: "phone", type: "tel", autoComplete: "tel" },
 ];
 
 export const TicketForm = ({ slug, disabled }) => {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const [form, setForm] = useState({ name: "", email: "", phone: "" });
   const [loading, setLoading] = useState(false);
 
@@ -21,9 +23,7 @@ export const TicketForm = ({ slug, disabled }) => {
     try {
       const ticket = await claimTicket(slug, form);
       toast.success(
-        ticket.email_status === "sent"
-          ? "Ingresso emitido! Enviamos uma cópia para seu e-mail."
-          : "Ingresso emitido! Guarde esta página.",
+        t(ticket.email_status === "sent" ? "parties.toast_sent" : "parties.toast_saved"),
       );
       navigate(`/ingresso/${ticket.code}`);
     } catch (err) {
@@ -37,7 +37,7 @@ export const TicketForm = ({ slug, disabled }) => {
     <form onSubmit={submit} data-testid="ticket-form" className="space-y-4">
       {FIELDS.map((f) => (
         <label key={f.name} className="block">
-          <span className="text-[10px] tracking-[0.3em] uppercase text-[#7c7893]">{f.label}</span>
+          <span className="text-[10px] tracking-[0.3em] uppercase text-[#7c7893]">{t(`parties.form_${f.name}`)}</span>
           <input
             data-testid={`ticket-form-${f.name}`}
             required
@@ -56,10 +56,10 @@ export const TicketForm = ({ slug, disabled }) => {
         className="w-full flex items-center justify-center gap-2 bg-[#9b30ff] hover:bg-[#b048ff] disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs tracking-[0.3em] uppercase py-4 rounded-full transition-colors duration-300"
       >
         {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Ticket className="w-4 h-4" />}
-        Garantir meu ingresso
+        {t("parties.form_submit")}
       </button>
       <p className="text-[11px] text-[#5a5470] leading-relaxed">
-        Um ingresso por e-mail. Seus dados são usados apenas para a lista da festa.
+        {t("parties.form_note")}
       </p>
     </form>
   );

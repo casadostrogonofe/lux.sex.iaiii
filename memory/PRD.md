@@ -339,3 +339,14 @@ Réplica pixel-perfect de `https://lux-novo.lux.sex/` como ecossistema "Lifestyl
 - Nova editoria Bem Estar → Política (/bem-estar/politica), chip "Política" na barra de filtros; matérias de Política NÃO aparecem no feed "Todos" da home.
 - Gates: Biome/Knip verdes, Vitest 12 arquivos / 28 testes.
 - Pendente: reimplantar Sanity Studio (novos campos) e republicar o app.
+
+## 2026-12-18 — Fundo por Tema, Fundo Celular, Festas & Ingressos
+- siteSettings: grupos Geral / Fundo do destaque / Fundos por tema. `themeBackgrounds[]` (tema, imagem/vídeo desktop, imagem/vídeo celular, camada, tom/cor da fonte). Tema ativo com arte substitui o fundo geral; enfeites continuam por cima. Fundo geral ganhou `heroBackgroundImageMobile`/`heroBackgroundVideoMobile`.
+- Festas: schema Sanity `party` (título, slug, data, local, endereço, cidade, flyer, descrição, dress code, limite, ingressos abertos).
+- Backend `routers/parties.py`: GET /api/parties, /api/parties/{slug}, /availability; POST /api/parties/{slug}/tickets (nome+email+telefone, 1 por e-mail, limite atômico, rate limit); GET /api/tickets/{code} e /qr.png; Portaria com header X-Door-Code (DOOR_ACCESS_CODE): login, lista, cortesia/VIP (upgrade de ingresso gratuito devolve vaga), reenviar, check-in (anti-duplicado). E-mail Emergent managed (emailer.py/email_guard.py), link/QR usam PUBLIC_SITE_URL.
+- Frontend: /vida-noturna/festas, /vida-noturna/festas/:slug, /ingresso/:code (i18n 6 idiomas), /portaria (PT, leitor QR html5-qrcode).
+- Preview-only: DEMO_PARTY_ENABLED=true (festa-demo-lux). NUNCA definir no Vercel.
+- Produção Vercel precisa: DOOR_ACCESS_CODE, PUBLIC_SITE_URL (domínio), EMERGENT_EMAIL_KEY (gerenciado, existe só no ambiente Emergent → sem ele o e-mail falha mas o ingresso é emitido na tela). api/requirements.txt recebeu qrcode + pillow.
+- Testes: iteration_17 backend 25/25, frontend 100%; correções pós-teste: IP real p/ rate limit (anti-spoof XFF), upgrade cortesia, loading da home, input portaria, i18n páginas públicas.
+## Backlog
+- P0 token Sanity p/ banners; P1 publicar app + `npx sanity deploy`; P1 Agnes compatibilidade; P1 Marketplace Stripe; P2 Bets.

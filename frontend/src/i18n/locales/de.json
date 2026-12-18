@@ -248,5 +248,32 @@
     "copy": "Link kopieren",
     "copied": "Link kopiert!",
     "more": "Weitere Optionen..."
+  },
+  "parties": {
+    "subtitle": "Sichere dir dein kostenloses Ticket und zeige den QR-Code am Eingang.",
+    "loading": "Wird geladen…",
+    "empty": "Derzeit sind keine Partys geplant.",
+    "free_badge": "Gratis",
+    "back": "Alle Partys",
+    "dress_code": "Dresscode",
+    "free_ticket": "Kostenloses Ticket",
+    "remaining": "Noch {{count}} Tickets",
+    "sold_out": "Ausverkauft",
+    "unavailable": "Tickets nicht verfügbar",
+    "not_found": "Party nicht gefunden.",
+    "form_name": "Vollständiger Name",
+    "form_email": "E-Mail",
+    "form_phone": "Telefon / WhatsApp",
+    "form_submit": "Ticket sichern",
+    "form_note": "Ein Ticket pro E-Mail. Deine Daten werden nur für die Gästeliste verwendet.",
+    "toast_sent": "Ticket ausgestellt! Eine Kopie wurde an deine E-Mail gesendet.",
+    "toast_saved": "Ticket ausgestellt! Speichere diese Seite.",
+    "kind_free": "Kostenloses Ticket",
+    "kind_cortesia": "Freikarte",
+    "kind_vip": "VIP",
+    "ticket_not_found": "Ticket nicht gefunden.",
+    "ticket_qr_alt": "QR-Code des Tickets",
+    "ticket_used": "Einlass registriert",
+    "ticket_hint": "Zeige diesen QR-Code am Eingang. Mach zur Sicherheit einen Screenshot."
   }
 }

@@ -11,9 +11,14 @@ _buckets: Dict[str, Deque[float]] = defaultdict(deque)
 
 
 def _client_ip(request: Request) -> str:
+    # Edge-set headers first (Vercel, Cloudflare); the first X-Forwarded-For entry is client-controlled.
+    for h in ("x-vercel-forwarded-for", "cf-connecting-ip", "x-real-ip"):
+        v = request.headers.get(h)
+        if v:
+            return v.split(",")[0].strip()
     fwd = request.headers.get("x-forwarded-for")
     if fwd:
-        return fwd.split(",")[0].strip()
+        return fwd.split(",")[-1].strip()
     return request.client.host if request.client else "unknown"
 
 

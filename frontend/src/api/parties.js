@@ -16,9 +16,9 @@ export const errorMessage = (err, fallback = "Algo deu errado. Tente novamente."
   return fallback;
 };
 
-export const formatPartyDate = (iso) =>
+export const formatPartyDate = (iso, lang = "pt-BR") =>
   iso
-    ? new Date(iso).toLocaleString("pt-BR", {
+    ? new Date(iso).toLocaleString(lang, {
         weekday: "long",
         day: "2-digit",
         month: "long",

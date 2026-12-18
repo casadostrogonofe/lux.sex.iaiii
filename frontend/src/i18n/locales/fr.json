@@ -248,5 +248,32 @@
     "copy": "Copier le lien",
     "copied": "Lien copié !",
     "more": "Plus d'options..."
+  },
+  "parties": {
+    "subtitle": "Réservez votre billet gratuit et présentez le QR code à l'entrée.",
+    "loading": "Chargement…",
+    "empty": "Aucune soirée prévue pour le moment.",
+    "free_badge": "Gratuit",
+    "back": "Toutes les soirées",
+    "dress_code": "Dress code",
+    "free_ticket": "Billet gratuit",
+    "remaining": "{{count}} billets restants",
+    "sold_out": "Complet",
+    "unavailable": "Billets indisponibles",
+    "not_found": "Soirée introuvable.",
+    "form_name": "Nom complet",
+    "form_email": "E-mail",
+    "form_phone": "Téléphone / WhatsApp",
+    "form_submit": "Obtenir mon billet",
+    "form_note": "Un billet par e-mail. Vos données servent uniquement à la liste des invités.",
+    "toast_sent": "Billet émis ! Une copie a été envoyée à votre e-mail.",
+    "toast_saved": "Billet émis ! Gardez cette page.",
+    "kind_free": "Billet gratuit",
+    "kind_cortesia": "Invitation",
+    "kind_vip": "VIP",
+    "ticket_not_found": "Billet introuvable.",
+    "ticket_qr_alt": "QR code du billet",
+    "ticket_used": "Entrée enregistrée",
+    "ticket_hint": "Présentez ce QR code à l'entrée. Faites une capture d'écran par précaution."
   }
 }

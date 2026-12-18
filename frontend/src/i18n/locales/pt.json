@@ -249,5 +249,32 @@
     "copy": "Copiar link",
     "copied": "Link copiado!",
     "more": "Mais opções..."
+  },
+  "parties": {
+    "subtitle": "Garanta seu ingresso gratuito e apresente o QR code na portaria.",
+    "loading": "Carregando…",
+    "empty": "Nenhuma festa agendada no momento.",
+    "free_badge": "Grátis",
+    "back": "Todas as festas",
+    "dress_code": "Dress code",
+    "free_ticket": "Ingresso gratuito",
+    "remaining": "{{count}} ingressos restantes",
+    "sold_out": "Esgotado",
+    "unavailable": "Ingressos indisponíveis",
+    "not_found": "Festa não encontrada.",
+    "form_name": "Nome completo",
+    "form_email": "E-mail",
+    "form_phone": "Telefone / WhatsApp",
+    "form_submit": "Garantir meu ingresso",
+    "form_note": "Um ingresso por e-mail. Seus dados são usados apenas para a lista da festa.",
+    "toast_sent": "Ingresso emitido! Enviamos uma cópia para seu e-mail.",
+    "toast_saved": "Ingresso emitido! Guarde esta página.",
+    "kind_free": "Ingresso gratuito",
+    "kind_cortesia": "Cortesia",
+    "kind_vip": "VIP",
+    "ticket_not_found": "Ingresso não encontrado.",
+    "ticket_qr_alt": "QR code do ingresso",
+    "ticket_used": "Entrada registrada",
+    "ticket_hint": "Apresente este QR code na portaria. Faça um print para garantir."
   }
 }

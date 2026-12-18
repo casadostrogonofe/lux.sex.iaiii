@@ -45,19 +45,19 @@ export const CheckinPanel = ({ slug, onCheckedIn }) => {
           check(code.trim());
           setCode("");
         }}
-        className="flex gap-2"
+        className="grid gap-2"
       >
         <input
           data-testid="checkin-code-input"
           placeholder="Ou digite o código"
           value={code}
           onChange={(e) => setCode(e.target.value)}
-          className="flex-1 bg-[#050208] border border-[#2a1f3d] rounded-full px-4 py-2.5 text-sm font-mono text-[#f5f0ff] placeholder-[#5a5470] focus:border-[#9b30ff] focus:outline-none"
+          className="w-full bg-[#050208] border border-[#2a1f3d] rounded-full px-4 py-2.5 text-sm font-mono text-[#f5f0ff] placeholder-[#5a5470] focus:border-[#9b30ff] focus:outline-none"
         />
         <button
           type="submit"
           data-testid="checkin-code-submit"
-          className="px-5 rounded-full bg-[#9b30ff] hover:bg-[#b048ff] text-white text-[11px] tracking-[0.25em] uppercase transition-colors duration-300"
+          className="py-2.5 rounded-full bg-[#9b30ff] hover:bg-[#b048ff] text-white text-[11px] tracking-[0.25em] uppercase transition-colors duration-300"
         >
           Validar
         </button>

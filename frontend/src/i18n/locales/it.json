@@ -248,5 +248,32 @@
     "copy": "Copia link",
     "copied": "Link copiato!",
     "more": "Altre opzioni..."
+  },
+  "parties": {
+    "subtitle": "Prenota il tuo biglietto gratuito e mostra il QR code all'ingresso.",
+    "loading": "Caricamento…",
+    "empty": "Nessuna festa in programma al momento.",
+    "free_badge": "Gratis",
+    "back": "Tutte le feste",
+    "dress_code": "Dress code",
+    "free_ticket": "Biglietto gratuito",
+    "remaining": "{{count}} biglietti rimasti",
+    "sold_out": "Esaurito",
+    "unavailable": "Biglietti non disponibili",
+    "not_found": "Festa non trovata.",
+    "form_name": "Nome completo",
+    "form_email": "E-mail",
+    "form_phone": "Telefono / WhatsApp",
+    "form_submit": "Prendi il mio biglietto",
+    "form_note": "Un biglietto per e-mail. I tuoi dati servono solo per la lista ospiti.",
+    "toast_sent": "Biglietto emesso! Ti abbiamo inviato una copia via e-mail.",
+    "toast_saved": "Biglietto emesso! Conserva questa pagina.",
+    "kind_free": "Biglietto gratuito",
+    "kind_cortesia": "Omaggio",
+    "kind_vip": "VIP",
+    "ticket_not_found": "Biglietto non trovato.",
+    "ticket_qr_alt": "QR code del biglietto",
+    "ticket_used": "Ingresso registrato",
+    "ticket_hint": "Mostra questo QR code all'ingresso. Fai uno screenshot per sicurezza."
   }
 }

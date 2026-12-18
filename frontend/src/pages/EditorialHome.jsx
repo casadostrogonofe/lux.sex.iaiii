@@ -29,7 +29,7 @@ const EditorialHome = () => {
   const { t, i18n } = useTranslation();
   const [activeFilter, setActiveFilter] = useState("all");
   const [ads, setAds] = useState([]);
-  const [posts, setPosts] = useState([]);
+  const [posts, setPosts] = useState(null);
   const hero = useHeroSettings();
 
   useEffect(() => {
@@ -50,6 +50,7 @@ const EditorialHome = () => {
   // Chronological feed: newest first (posts arrive date-desc); the most
   // recent article is always highlighted at the top.
   const feed = useMemo(() => {
+    if (!posts) return null;
     const list =
       activeFilter === "all"
         ? posts.filter((p) => !p.path?.startsWith(HOME_EXCLUDED))
@@ -146,7 +147,13 @@ const EditorialHome = () => {
       <section className="py-12">
         <div className="max-w-[1200px] mx-auto px-4 md:px-6 flex flex-col lg:flex-row gap-10 lg:justify-center">
           <div className="flex-1 lg:max-w-[760px]">
-            {feed.length === 0 ? (
+            {feed === null ? (
+              <div data-testid="home-feed-loading" className="space-y-6">
+                {[0, 1, 2].map((i) => (
+                  <div key={i} className="h-64 rounded-2xl bg-[#0b0712] border border-[#1a1526] animate-pulse" />
+                ))}
+              </div>
+            ) : feed.length === 0 ? (
               <p className="text-center text-[#7c7893] py-24 font-serif text-2xl">
                 {t("home.empty")}
               </p>
