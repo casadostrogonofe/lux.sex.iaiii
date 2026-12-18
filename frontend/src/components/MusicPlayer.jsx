@@ -7,6 +7,8 @@ import { useSoundCloudUrl } from "../hooks/useSoundCloudUrl";
 //  • Start muted (volume 0) so browsers allow autoplay.
 //  • On user click → setVolume(80), play() and keep retrying play() if widget pauses.
 //  • Bind FINISH event to advance to next track (mod total).
+const VOLUME_KEY = "lux-radio-volume";
+
 const MusicPlayer = () => {
   const iframeRef = useRef(null);
   const widgetRef = useRef(null);
@@ -14,6 +16,10 @@ const MusicPlayer = () => {
   const { url, loading, error, retry } = useSoundCloudUrl();
   const [ready, setReady] = useState(false);
   const [muted, setMuted] = useState(true);
+  const [volume, setVolumeState] = useState(() => {
+    const saved = Number(localStorage.getItem(VOLUME_KEY));
+    return saved > 0 && saved <= 100 ? saved : 80;
+  });
   const [trackInfo, setTrackInfo] = useState({ title: "", artist: "" });
   const widgetSrc = useMemo(
     () =>
@@ -114,12 +120,29 @@ const MusicPlayer = () => {
     return () => window.removeEventListener("luxsex:user-gesture", startAfterGesture);
   }, []);
 
+  const changeVolume = (value) => {
+    const w = widgetRef.current;
+    if (!w) return;
+    if (value === 0) {
+      setMuted(true);
+      w.setVolume(0);
+      return;
+    }
+    setVolumeState(value);
+    localStorage.setItem(VOLUME_KEY, String(value));
+    w.setVolume(value);
+    if (muted) {
+      setMuted(false);
+      w.play();
+    }
+  };
+
   const toggleMute = () => {
     const w = widgetRef.current;
     if (!w) return;
     if (muted) {
       setMuted(false);
-      w.setVolume(80);
+      w.setVolume(volume);
       // Force play on user gesture
       w.play();
       setTimeout(() => {
@@ -161,7 +184,7 @@ const MusicPlayer = () => {
 
   return (
     <div
-      className="relative flex items-center gap-3"
+      className="group relative flex items-center gap-3"
       data-testid="music-player"
       data-sanity-fallback={error ? "true" : "false"}
     >
@@ -221,6 +244,29 @@ const MusicPlayer = () => {
           />
         )}
       </button>
+
+      <label
+        className={`flex items-center overflow-hidden transition-[width,opacity] duration-300 ${
+          muted
+            ? "w-0 opacity-0 group-hover:w-20 group-hover:opacity-100 group-focus-within:w-20 group-focus-within:opacity-100"
+            : "w-16 md:w-20 opacity-100"
+        }`}
+      >
+        <span className="sr-only">Volume da rádio</span>
+        <input
+          type="range"
+          min="0"
+          max="100"
+          step="5"
+          disabled={!ready}
+          value={muted ? 0 : volume}
+          onChange={(e) => changeVolume(Number(e.target.value))}
+          aria-label="Volume da rádio"
+          data-testid="music-volume-slider"
+          className="lux-volume w-full cursor-pointer"
+          style={{ "--lux-volume": `${muted ? 0 : volume}%` }}
+        />
+      </label>
 
       {/* Hidden iframe — off-screen, kept mounted so audio survives navigation */}
       <iframe

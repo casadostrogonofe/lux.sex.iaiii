@@ -361,3 +361,6 @@ Réplica pixel-perfect de `https://lux-novo.lux.sex/` como ecossistema "Lifestyl
 - 3 artes 2100×350 (violeta, dourado, noite) geradas (fundo IA + tipografia Cormorant/Inter via PIL) e enviadas como assets; docs `editorialBanner-anuncie-aqui-1..3`, priority 10, ativos, em TODAS as 29 editorias/submenus; link vazio (usuário insere no Sanity).
 - `sanity-schemas/editorialBanner.js` SECTION_OPTIONS atualizado para os menus atuais (inclui Política, Festas, Shows, Restaurantes, Drinks…).
 - Chip "Política" RESTAURADO na barra de filtros da home (a pedido); Política continua fora do feed "Todos".
+
+## 2026-12-18 — Controle de volume da rádio ✅
+- MusicPlayer: slider horizontal (`music-volume-slider`, 0–100, passo 5) ao lado do botão mudo; visível sempre que tocando, e no hover/foco quando mudo. Volume salvo em localStorage (`lux-radio-volume`); arrastar para 0 = mudo; subir do 0 tira o mudo e toca. CSS `.lux-volume` (App.css) refeito na horizontal. Verificado: widget recebe setVolume(30), continua tocando; ok em desktop e mobile.
