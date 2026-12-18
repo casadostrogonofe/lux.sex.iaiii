@@ -8,6 +8,7 @@ import artist from "./artist";
 import editor from "./editor";
 import siteSettings from "./siteSettings";
 import editorialBanner from "./editorialBanner";
+import party from "./party";
 
 export const schemaTypes = [
   article,
@@ -17,4 +18,5 @@ export const schemaTypes = [
   editor,
   siteSettings,
   editorialBanner,
+  party,
 ];

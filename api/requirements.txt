@@ -10,3 +10,5 @@ litellm @ https://customer-assets.emergentagent.com/internal-asset/library/litel
 sentry-sdk[opentelemetry-otlp]==2.66.1
 opentelemetry-instrumentation-fastapi==0.65b0
 opentelemetry-instrumentation-pymongo==0.65b0
+qrcode==8.3.1
+pillow==12.2.0

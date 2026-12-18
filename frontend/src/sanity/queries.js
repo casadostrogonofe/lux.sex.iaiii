@@ -9,13 +9,30 @@ export const SITE_SETTINGS_QUERY = `
 
 export const HERO_SETTINGS_QUERY = `
 *[_id == "siteSettings" && _type == "siteSettings"][0]{
-  heroBackgroundType,
-  "heroImage": heroBackgroundImage.asset->url,
-  "heroVideo": heroBackgroundVideo.asset->url,
-  heroOverlayMode,
-  heroOverlayIntensity,
-  heroTextTone,
-  heroTextColor
+  activeTheme,
+  "general": {
+    "type": heroBackgroundType,
+    "image": heroBackgroundImage.asset->url,
+    "video": heroBackgroundVideo.asset->url,
+    "mobileImage": heroBackgroundImageMobile.asset->url,
+    "mobileVideo": heroBackgroundVideoMobile.asset->url,
+    "overlayMode": heroOverlayMode,
+    "overlayIntensity": heroOverlayIntensity,
+    "textTone": heroTextTone,
+    "textColor": heroTextColor
+  },
+  "themes": themeBackgrounds[]{
+    theme,
+    "type": backgroundType,
+    "image": image.asset->url,
+    "video": video.asset->url,
+    "mobileImage": mobileImage.asset->url,
+    "mobileVideo": mobileVideo.asset->url,
+    overlayMode,
+    overlayIntensity,
+    textTone,
+    textColor
+  }
 }
 `;
 

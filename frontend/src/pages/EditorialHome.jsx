@@ -65,7 +65,11 @@ const EditorialHome = () => {
     <>
       {/* Hero */}
       <section className="relative pt-32 md:pt-40 pb-12 border-b border-[#1a1526] overflow-hidden">
-        <HeroBackground media={hero.media} overlay={hero.overlay} />
+        <HeroBackground
+          media={hero.media}
+          mobileMedia={hero.mobileMedia}
+          overlay={hero.overlay}
+        />
         <div className="relative max-w-[1280px] mx-auto px-6 md:px-10">
           <div className="flex items-center gap-6 mb-8">
             <div className="h-px w-16 md:w-24 bg-gradient-to-r from-transparent to-[#d4af37]" />

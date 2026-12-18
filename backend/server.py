@@ -420,6 +420,10 @@ app.include_router(make_horoscope_router(db))
 from routers.stats import make_router as make_stats_router
 app.include_router(make_stats_router(db))
 
+# Parties router (free tickets, courtesies, QR check-in)
+from routers.parties import make_router as make_parties_router
+app.include_router(make_parties_router(db))
+
 _cors_origins = [o.strip() for o in os.environ.get('CORS_ORIGINS', '*').split(',')]
 app.add_middleware(
     CORSMiddleware,
