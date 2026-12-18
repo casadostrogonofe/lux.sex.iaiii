@@ -49,13 +49,19 @@ const PartnersSidebar = () => {
               data-testid={`partner-card-${p.id}`}
             >
               <div
-                className="flex items-center justify-center px-4 lg:px-6 aspect-[4/3]"
+                className={`relative aspect-[4/3] overflow-hidden ${
+                  p.fill ? "" : "flex items-center justify-center px-4 lg:px-6"
+                }`}
                 style={{ background: p.bg }}
               >
                 <img
                   src={p.logo}
                   alt={p.name}
-                  className="max-h-[80%] max-w-[80%] object-contain transition-transform duration-300 group-hover:scale-105"
+                  className={
+                    p.fill
+                      ? "absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      : "max-h-[80%] max-w-[80%] object-contain transition-transform duration-300 group-hover:scale-105"
+                  }
                 />
               </div>
               <div className="flex items-center justify-between px-3 lg:px-4 py-2.5 lg:py-3 border-t border-[#1f1a35]">

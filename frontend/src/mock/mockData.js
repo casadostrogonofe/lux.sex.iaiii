@@ -105,16 +105,18 @@ export const articleSidebarPartners = [
   {
     id: "spicy-club",
     name: "Spicy Club",
-    logo: "/spicy-club-logo.jpeg",
+    logo: "https://customer-assets-39nsmqrw.emergentagent.net/job_premium-space-2/artifacts/1c83715476875d5c_PHOTO-2026-12-18-13-38-44.jpg",
     link: "https://www.spicyclub.com.br/",
-    bg: "#0a0612",
+    bg: "#000000",
+    fill: true,
   },
   {
     id: "hub3-pixel-lab",
     name: "Hub3 Pixel Lab",
-    logo: "/hub3-pixel-lab-logo.jpeg",
+    logo: "https://customer-assets-39nsmqrw.emergentagent.net/job_premium-space-2/artifacts/79b5c8ae08f3a9fb_logohub3.jpg",
     link: "https://www.instagram.com/hub3pixellab",
-    bg: "#0a0612",
+    bg: "#0b1e33",
+    fill: true,
   },
 ];
 
